@@ -90,6 +90,8 @@ console.log("lo que envia")
     console.log(categoria);
 
   }
+
+  
   agregarProducto() {
 
       

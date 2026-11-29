@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class BuscadorCategoriaComponent {
   categoria: Categoria;
-  
+
 
 
   @Output()
@@ -37,27 +37,27 @@ export class BuscadorCategoriaComponent {
       next: (response: Categoria[]) => {
         // Si el backend devuelve directamente una lista de usernames
         this.opcionesNombresCategoria = response;
-          this.errorPRoducto = false;
+        this.errorPRoducto = false;
 
         console.log('Opciones de username:', this.opcionesNombresCategoria);
       },
       error: (error) => {
         console.error('Error al buscar categoria:', error);
         this.opcionesNombresCategoria = []; // Limpia opciones en caso de error
-        this.errorPRoducto=true;
+        this.errorPRoducto = true;
       }
     });
 
 
   }
   ocultarOpcionesCategoria() {
- setTimeout(() => {
+    setTimeout(() => {
 
       this.BuscarCategoriabyName(this.categoria.nombre
-)
-this.mostrarOpcionesProductos=false;
+      )
+      this.mostrarOpcionesProductos = false;
 
-    
+
     }, 150);
 
   }
@@ -67,9 +67,9 @@ this.mostrarOpcionesProductos=false;
   seleccionarProducto(opcion: Categoria): void {
     this.categoria = opcion;
 
-    
 
-        this.categoriaSeleccionada.emit(opcion);
+
+    this.categoriaSeleccionada.emit(opcion);
 
     this.BuscarCategoriabyName(opcion.nombre);
 
