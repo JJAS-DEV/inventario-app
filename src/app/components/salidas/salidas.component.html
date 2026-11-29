@@ -1,0 +1,265 @@
+<p>salidas works!</p>
+
+
+@if(!mostrarFiltros) {
+<div class="my-2">
+  <button type="button" class="btn btn-outline-primary" (click)="mostrarFiltros = true">
+    Mostrar filtros
+  </button>
+</div>
+}
+@if (mostrarFiltros) {
+<div class="card shadow-sm my-3">
+
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">
+      Filtros de Salidas
+    </h5>
+
+    <button
+      type="button"
+      class="btn-close"
+      (click)="mostrarFiltros = false">
+    </button>
+  </div>
+
+  <div class="card-body">
+
+    <div class="row g-3">
+
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">
+          Usuario que realizó el despacho
+        </label>
+
+        <app-buscador-nombre-usuario
+          #despacho
+          (userSeleccionado)="recibirUsernameRealizoDespacho($event)">
+        </app-buscador-nombre-usuario>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">
+          Usuario que realizó la orden
+        </label>
+
+        <app-buscador-nombre-usuario
+          #realizo
+          (userSeleccionado)="recibirUserNameRealizoOrden($event)">
+        </app-buscador-nombre-usuario>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">
+          Tipo de búsqueda
+        </label>
+
+        <select
+          class="form-select"
+          [(ngModel)]="tipoFecha">
+
+          <option value="FECHA">
+            Fecha específica
+          </option>
+
+          <option value="RANGO">
+            Rango de fechas
+          </option>
+
+        </select>
+      </div>
+
+      @if(tipoFecha === 'FECHA') {
+
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">
+          Fecha
+        </label>
+
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="filtro.fechaInicio">
+      </div>
+
+      }
+
+      @if(tipoFecha === 'RANGO') {
+
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">
+          Fecha inicio
+        </label>
+
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="filtro.fechaInicio">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">
+          Fecha fin
+        </label>
+
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="filtro.fechaFin">
+      </div>
+
+      }
+
+    </div>
+
+    <hr>
+
+    <div class="d-flex justify-content-end gap-2">
+
+      <button
+        class="btn btn-primary"
+        type="button"
+        (click)="buscar()">
+        Buscar
+      </button>
+
+      <button
+        class="btn btn-outline-secondary"
+        type="button"
+        (click)="limpiarFiltros()">
+        Limpiar filtros
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+}
+
+  @if(tieneFiltrosActivos) {
+
+<div class="mb-3">
+
+  🔍 Mostrando resultados para:
+
+  @if(filtro.usernameRealizoOrden.trim()) {
+    <span class="badge bg-success me-1">
+      Realizó orden: {{ filtro.usernameRealizoOrden }}
+    </span>
+  }
+
+  @if(filtro.usernameRealizoDespacho.trim()) {
+    <span class="badge bg-primary me-1">
+      Realizó despacho: {{ filtro.usernameRealizoDespacho }}
+    </span>
+  }
+
+  @if(filtro.estado?.trim()) {
+    <span class="badge bg-warning text-dark me-1">
+      Estado: {{ filtro.estado }}
+    </span>
+  }
+
+  @if(filtro.fechaInicio && filtro.fechaFin) {
+
+    @if(filtro.fechaInicio === filtro.fechaFin) {
+
+      <span class="badge bg-info me-1">
+        Fecha: {{ filtro.fechaInicio }}
+      </span>
+
+    } @else {
+
+      <span class="badge bg-info me-1">
+        Desde: {{ filtro.fechaInicio }}
+        |
+        Hasta: {{ filtro.fechaFin }}
+      </span>
+
+    }
+
+  }
+
+  @if(filtro.fechaInicio && !filtro.fechaFin) {
+    <span class="badge bg-info me-1">
+      fecha: {{ filtro.fechaInicio }}
+    </span>
+  }
+
+  @if(!filtro.fechaInicio && filtro.fechaFin) {
+    <span class="badge bg-info me-1">
+      Hasta: {{ filtro.fechaFin }}
+    </span>
+  }
+
+</div>
+
+}
+
+
+
+@if (salidas.length > 0) {
+
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Usuario Orden</th>
+        <th>Usuario Despacho</th>
+        <th>Estado</th>
+        <th>Total</th>
+        <th>Fecha</th>
+        <th>Editar</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (salida of salidas; track salida.idSalida) {
+      <tr>
+        <td>{{ salida.idSalida }}</td>
+        <td>{{ salida.cliente }}</td>
+        <td>{{ salida.UsernamerealizoOrden }}</td>
+        <td>{{ salida.UsernamerealizoDespacho }}</td>
+        <td>{{ salida.estado }}</td>
+        <td>{{ salida.total }}</td>
+        <td>{{ salida.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+
+        <td>
+          <button type="button" class="btn btn-success my-2 btn-sm">
+            Editar
+          </button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+} @else {
+
+<p>No hay salidas para mostrar.</p>
+
+}
+
+<div>
+
+  @if(paginator && paginator.page) {
+
+  <div class="d-flex justify-content-center align-items-center gap-3 my-3">
+
+    <app-paginacion [paginator]="paginator" [url]="url" [size]="size">
+    </app-paginacion>
+
+    <input type="number" class="form-control" style="width: 90px" min="1" [max]="paginator.page.totalElements" step="5"
+      [(ngModel)]="size" aria-label="Cantidad de salidas por página" (blur)="actualizarCantidad($event)" />
+
+  </div>
+
+  }
+
+
+
+</div>

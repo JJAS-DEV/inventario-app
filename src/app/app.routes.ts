@@ -5,12 +5,14 @@ import { routersUSers } from './Routers/app.routes.users';
 import { routersProveedor } from './Routers/app.routes.proveedor';
 import { EntradasComponent } from './components/entradas/entradas.component';
 import { routersEntradas } from './Routers/app.routes.entradas';
+import { routersSalias } from './Routers/app.routes.salidas';
 
 export const routes: Routes = [
 
         ...routersUSers,
         ...routersEntradas,
         ...routersProveedor,
+        ...routersSalias,
               { path: '', component: InicioComponent, pathMatch: 'full' },
 
 
