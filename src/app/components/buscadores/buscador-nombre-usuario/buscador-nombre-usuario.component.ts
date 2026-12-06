@@ -15,6 +15,8 @@ export class BuscadorNombreUsuarioComponent implements OnChanges {
 
   @Output()
   userSeleccionado = new EventEmitter<string>();
+  @Output()
+  userSeleccionado2 = new EventEmitter<User>();
 
   constructor(private userService: UserService) {
 
@@ -32,13 +34,21 @@ export class BuscadorNombreUsuarioComponent implements OnChanges {
 
     console.log('Texto escrito:', texto);
 
-    this.userService.findByName(texto).subscribe({
+    this.userService.findByNameUser(texto).subscribe({
       next: (response: string[]) => {
         // Si el backend devuelve directamente una lista de usernames
         this.opcionesNombresUsers = response;
         this.errorPRoducto = false;
 
+            this.userSeleccionado.emit(texto);
+
+
+
         console.log('Opciones de username:', this.opcionesNombresUsers);
+
+        if (this.opcionesNombresUsers.length > 0) {
+          this.mostrarOpcionesNombresUsers = true;
+        }
       },
       error: (error) => {
         console.error('Error al buscar categoria:', error);
@@ -53,9 +63,11 @@ export class BuscadorNombreUsuarioComponent implements OnChanges {
   ocultarOpcionesCategoria() {
     setTimeout(() => {
 
-      this.BuscarUserByName(this.user
-      )
+      this.buscandousername(this.user);
+
       this.mostrarOpcionesNombresUsers = false;
+      this.opcionesNombresUsers = [];
+
 
 
     }, 150);
@@ -65,17 +77,31 @@ export class BuscadorNombreUsuarioComponent implements OnChanges {
   seleccionarProducto(opcion: string): void {
     this.user = opcion;
 
+    this.buscandousername(opcion);
 
 
     this.userSeleccionado.emit(opcion);
-
 
     this.opcionesNombresUsers = [];
 
 
 
+
+
   }
 
+  buscandousername(usenae: string) {
+    this.userService.findByNameUsers(usenae).subscribe({
+      next: (user: User) => {
+        this.userSeleccionado2.emit(user);
+        this.errorPRoducto = false;
+      },
+      error: (error) => {
+        console.error('Error al buscar user:', error);
+        this.errorPRoducto = true;
+        // Manejo del error si es necesario
+      }
+    });
 
-
+  }
 }

@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { EntradaDto } from '../../Dto/EntradaDto';
 import { SalidaDto } from '../../Dto/salida/salidaDto';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SalidasServicesService } from '../../services/salidas/salidas-services.service';
 import { UserService } from '../../services/userServices/user-service.service';
 import Swal from 'sweetalert2';
@@ -13,7 +13,7 @@ import { BuscadorNombreUsuarioComponent } from '../buscadores/buscador-nombre-us
 
 @Component({
   selector: 'app-salidas',
-  imports: [PaginacionComponent, FormsModule, DatePipe, BuscadorNombreUsuarioComponent],
+  imports: [PaginacionComponent, FormsModule, DatePipe, BuscadorNombreUsuarioComponent,RouterLink],
   templateUrl: './salidas.component.html',
   styleUrl: './salidas.component.css'
 })
@@ -158,7 +158,10 @@ buscadorDespacho!: BuscadorNombreUsuarioComponent;
     this.filtro.fechaFin = '';
 
     this.buscadorDespacho.user="";
+    this.buscadorOrden.user="";
 
+  this.buscadorOrden.errorPRoducto=false;
+  this.buscadorDespacho.errorPRoducto=false;
     this.page = 0;
 
 
