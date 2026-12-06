@@ -1,0 +1,32 @@
+<div class="container mb-2">
+<h1 class="text-center ">
+
+    crear salida
+
+</h1>
+        
+</div>    
+
+
+
+@if(FormSalidas) {
+
+   <h1 class="text-center mb-4">
+        Formulario de salida
+    </h1>
+
+
+
+    <app-buscador-nombre-usuario
+              #despacho
+
+    (userSeleccionado2)="obtenerUsuario($event)">
+</app-buscador-nombre-usuario>
+
+    
+
+
+}
+
+<h1>hola</h1>
+{{ realizoOrden.name }} {{ realizoOrden.lastname }}
