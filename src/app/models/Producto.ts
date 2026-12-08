@@ -3,7 +3,7 @@ import { Proveedor } from "./Proveedor";
 
 export class Producto {
   
-  idProducto!: number;
+  idProducto?: number;
   sku!: string;
   nombre!: string
   descripcion!: string;

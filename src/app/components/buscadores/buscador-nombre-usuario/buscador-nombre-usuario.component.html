@@ -1,6 +1,6 @@
      <div >
                 <input id="proveedorNombre" name="proveedorNombre" class="form-control"
-                    placeholder="Nombre del producto" [(ngModel)]="user"
+                    placeholder="username del username" [(ngModel)]="user"
                     (ngModelChange)="BuscarUserByName($event)" (focus)="mostrarOpcionesNombresUsers = true"
                     (blur)="ocultarOpcionesCategoria()" autocomplete="on" />
 
@@ -25,6 +25,6 @@
 
             @if (errorPRoducto) {
             <div class="text-danger mt-2">
-                nombre  no encontrada
+                username  no encontrada
             </div>
             }

@@ -1,34 +1,246 @@
-<div class="container mb-2">
-<h1 class="text-center ">
+<div class="container my-5">
 
-    crear salida
-
-</h1>
-        
-</div>    
-
-
-
-@if(FormSalidas) {
-
-   <h1 class="text-center mb-4">
-        Formulario de salida
+  <div class="text-center mb-5">
+    <h1 class="fw-bold text-primary">
+      📤 Nueva Salida
     </h1>
 
 
+  </div>
 
-    <app-buscador-nombre-usuario
-              #despacho
+  @if(FormSalidas) {
+        <p class="text-muted">
+      Seleccione el usuario responsable y el cliente antes de agregar productos.
+    </p>
 
-    (userSeleccionado2)="obtenerUsuario($event)">
-</app-buscador-nombre-usuario>
+    <div class="card shadow border-0">
+
+      <div class="card-header bg-primary text-white py-3">
+        <h4 class="mb-0">
+          Datos generales de la salida
+        </h4>
+      </div>
+
+      <div class="card-body p-4">
+
+        <div class="mb-4">
+
+          <label class="form-label fw-semibold">
+            Usuario que realiza la orden
+          </label>
+
+          <app-buscador-nombre-usuario
+            (userSeleccionado2)="salidad.realizoOrden = $event"
+            (errorClienteChange)="RealizoOrdenError($event)">
+          </app-buscador-nombre-usuario>
+
+          @if (salidad.realizoOrden) {
+            <div class="alert alert-success mt-2 mb-0">
+
+              <strong>Seleccionado:</strong>
+              {{ salidad.realizoOrden.name }}
+              {{ salidad.realizoOrden.lastname }}
+
+            </div>
+          }
+
+        </div>
+
+        <div class="mb-4">
+
+          <label class="form-label fw-semibold">
+            Cliente
+          </label>
+
+          <app-buscador-user-name-clients
+            (clienteCompletoSeleccionado)="salidad.cliente = $event"
+            (errorClienteChange)="clienteError($event)">
+          </app-buscador-user-name-clients>
+
+          @if (salidad.cliente) {
+            <div class="alert alert-success mt-2 mb-0">
+
+              <strong>Seleccionado:</strong>
+              {{ salidad.cliente.username }}
+
+            </div>
+          }
+
+        </div>
+
+        <div class="border-top pt-4">
+
+          <div class="text-end">
+
+            <button
+              class="btn btn-primary btn-lg px-4"
+              [disabled]="errorCliente || errorUsuarioRealizaOrden || !salidad.cliente"
+              (click)="mostrarFormularioDetalle = true;FormSalidas = false;">
+
+              Continuar →
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+  @if (mostrarFormularioDetalle) {
+
+    <div class="mt-5">
+
+      <div class="card shadow border-0">
+
+     
+  <div class="card-header bg-danger text-white">
+    <h4 class="mb-0">📤 Nueva Salida</h4>
+  </div>
+        <div class="card-body">
+
+            
+
+          <!-- <app-form-detalle-salida
+            [cliente]="salidad.cliente"
+            [realizaOrden]="salidad.realizoOrden">
+          </app-form-detalle-salida> -->
+
+            <div class="card-body">
+
+    <div class="row">
+
+      <!-- Usuario -->
+      <div class="col-md-6 mb-3">
+        <div class="card border-primary h-100">
+
+          <div class="card-header bg-primary text-white">
+            Usuario que realiza la orden
+          </div>
+
+          <div class="card-body">
+
+            <p>
+              <strong>Usuario:</strong>
+              {{ salidad.realizoOrden?.username }}
+            </p>
+
+            <p>
+              <strong>Nombre:</strong>
+              {{ salidad.realizoOrden?.name }}
+            </p>
+
+            <p>
+              <strong>Apellido:</strong>
+              {{ salidad.realizoOrden?.lastname }}
+            </p>
+
+            <p>
+              <strong>Roles:</strong>
+
+              @if (salidad.realizoOrden?.roles) {
+
+                @for (rol of salidad.realizoOrden.roles; track rol) {
+                  {{ rol.name }}
+                }
+
+              }
+
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Cliente -->
+      <div class="col-md-6 mb-3">
+        <div class="card border-success h-100">
+
+          <div class="card-header bg-success text-white">
+            Cliente
+          </div>
+
+          <div class="card-body">
+
+            <p>
+              <strong>Usuario:</strong>
+              {{ salidad.cliente?.username }}
+            </p>
+
+            <p>
+              <strong>Nombre:</strong>
+              {{ salidad.cliente?.name }}
+            </p>
+
+            <p>
+              <strong>Apellido:</strong>
+              {{ salidad.cliente?.lastname }}
+            </p>
+
+            <p>
+              <strong>Teléfono:</strong>
+              {{ salidad.cliente?.telefono }}
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
 
     
 
+  </div>
 
-}
+             <div class="d-flex justify-content-between mt-4">
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    (click)="volverDatosGenerales()">
+                    ← Regresar a datos generales
+                </button>
 
-<h1>hola</h1>
+                <button
+                    type="button"
+                    class="btn btn-success"
+                    (click)="agregarProducto()">
+                    + Agregar producto
+                </button>
+            </div>
 
+        </div>
 
-{{ salidad.realizoOrden.name }} {{ salidad.realizoOrden.lastname }}
+      </div>
+
+    </div>
+
+  }
+
+  @if(formularioAgregarProducto){
+
+<div class="card mt-3 position-relative">
+
+    <button
+        type="button"
+        class="btn-close position-absolute top-0 end-0 m-3"
+        aria-label="Cerrar"
+        (click)="formularioAgregarProducto = false">
+    </button>   
+    
+    
+          <app-form-detalle-salida> </app-form-detalle-salida>
+
+          
+     
+</div>
+
+  }
+
+</div>
+
