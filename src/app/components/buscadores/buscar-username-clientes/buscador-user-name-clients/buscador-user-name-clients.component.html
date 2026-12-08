@@ -1,0 +1,31 @@
+<div>
+  <input
+    id="clienteNombre"
+    name="clienteNombre"
+    class="form-control"
+    placeholder="Nombre del cliente"
+    [(ngModel)]="cliente"
+    (ngModelChange)="buscarClientePorNombre($event)"
+    (focus)="mostrarOpcionesNombresClientes = true"
+    (blur)="ocultarOpcionesCliente()"
+    autocomplete="on" />
+</div>
+
+@if (mostrarOpcionesNombresClientes && opcionesNombresClientes.length > 0) {
+  <div class="list-group cliente-opciones">
+    @for (opcion of opcionesNombresClientes; track opcion) {
+      <button
+        type="button"
+        class="list-group-item list-group-item-action"
+        (click)="seleccionarOpcion(opcion)">
+        {{ opcion }}
+      </button>
+    }
+  </div>
+}
+
+@if (errorCliente) {
+  <div class="text-danger mt-2">
+    Cliente no encontrado
+  </div>
+}

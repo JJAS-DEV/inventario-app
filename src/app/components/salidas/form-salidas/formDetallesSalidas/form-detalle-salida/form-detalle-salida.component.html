@@ -1,0 +1,32 @@
+<div class="card-body">
+
+
+    <h3 class="card-title">📦 Agregar producto</h3>
+
+    <app-buscar-by-nombre-producto (productoCompletoSeleccionado)="detalleSalidaData.producto= $event">
+    </app-buscar-by-nombre-producto>
+
+
+    <div class="mt-3">
+        <label class="form-label">Cantidad</label>
+
+        <input type="number" class="form-control" min="1" value="1" [(ngModel)]="detalleSalidaData.cantidad">
+
+          @if (detalleSalidaData.cantidad > (detalleSalidaData.producto?.stock ?? 0)) {
+        <small class="text-danger">
+            La cantidad no puede ser mayor al stock disponible
+            ({{ detalleSalidaData.producto?.stock }}).
+        </small>
+    }
+    </div>
+
+
+    <button type="button" class="btn btn-success mt-3" (click)="agregarDetalle()"
+
+
+    
+[disabled]=" !detalleSalidaData.producto?.idProducto || detalleSalidaData.cantidad <= 0 || detalleSalidaData.cantidad > (detalleSalidaData.producto?.stock ?? 0) ">  ➕ Agregar producto ></button>
+
+
+
+</div>

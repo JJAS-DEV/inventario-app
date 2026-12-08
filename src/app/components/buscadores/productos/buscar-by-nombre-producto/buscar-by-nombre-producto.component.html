@@ -1,0 +1,31 @@
+<div>
+  <input
+    id="productoNombre"
+    name="productoNombre"
+    class="form-control"
+    placeholder="Nombre del producto"
+    [(ngModel)]="producto"
+    (ngModelChange)="buscarProductoPorNombre($event)"
+    (focus)="mostrarOpcionesNombresProductos = true"
+    (blur)="ocultarOpcionesProducto()"
+    autocomplete="on" />
+</div>
+
+@if (mostrarOpcionesNombresProductos && opcionesNombresProductos.length > 0) {
+  <div class="list-group producto-opciones">
+    @for (opcion of opcionesNombresProductos; track opcion) {
+      <button
+        type="button"
+        class="list-group-item list-group-item-action"
+        (click)="seleccionarOpcion(opcion)">
+        {{ opcion }}
+      </button>
+    }
+  </div>
+}
+
+@if (errorProducto) {
+  <div class="text-danger mt-2">
+    Producto no encontrado
+  </div>
+}

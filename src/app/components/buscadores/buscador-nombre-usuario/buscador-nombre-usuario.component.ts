@@ -17,6 +17,8 @@ export class BuscadorNombreUsuarioComponent implements OnChanges {
   userSeleccionado = new EventEmitter<string>();
   @Output()
   userSeleccionado2 = new EventEmitter<User>();
+  @Output()
+errorClienteChange = new EventEmitter<boolean>();
 
   constructor(private userService: UserService) {
 
@@ -35,10 +37,11 @@ export class BuscadorNombreUsuarioComponent implements OnChanges {
     console.log('Texto escrito:', texto);
 
     this.userService.findByNameUser(texto).subscribe({
-      next: (response: string[]) => {
+      next: (response: String[]) => {
         // Si el backend devuelve directamente una lista de usernames
         this.opcionesNombresUsers = response;
         this.errorPRoducto = false;
+        this.errorClienteChange.emit(false);
 
             this.userSeleccionado.emit(texto);
 
@@ -54,6 +57,7 @@ export class BuscadorNombreUsuarioComponent implements OnChanges {
         console.error('Error al buscar categoria:', error);
         this.opcionesNombresUsers = []; // Limpia opciones en caso de error
         this.errorPRoducto = true;
+        this.errorClienteChange.emit(true);
       }
     });
 
@@ -95,10 +99,12 @@ export class BuscadorNombreUsuarioComponent implements OnChanges {
       next: (user: User) => {
         this.userSeleccionado2.emit(user);
         this.errorPRoducto = false;
+        this.errorClienteChange.emit(false);
       },
       error: (error) => {
         console.error('Error al buscar user:', error);
         this.errorPRoducto = true;
+        this.errorClienteChange.emit(true);
         // Manejo del error si es necesario
       }
     });
