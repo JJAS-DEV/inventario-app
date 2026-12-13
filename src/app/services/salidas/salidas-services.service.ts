@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { Salida } from '../../models/Salida';
 
 @Injectable({
   providedIn: 'root'
@@ -60,6 +61,12 @@ filtrarSalidas(
     { params }
   );
 }
+
+
+ create(salida: Salida): Observable<any> {
+    return this.http.post<Salida>(this.url, salida);
+  }
+
 
 
 }

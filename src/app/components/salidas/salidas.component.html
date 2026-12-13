@@ -9,7 +9,7 @@
 </div>
 }
 @if (mostrarFiltros) {
-  
+
 <div class="card shadow-sm my-3">
 
   <div class="card-header d-flex justify-content-between align-items-center">
@@ -17,10 +17,7 @@
       Filtros de Salidas
     </h5>
 
-    <button
-      type="button"
-      class="btn-close"
-      (click)="mostrarFiltros = false">
+    <button type="button" class="btn-close" (click)="mostrarFiltros = false">
     </button>
   </div>
 
@@ -33,9 +30,7 @@
           Usuario que realizó el despacho
         </label>
 
-        <app-buscador-nombre-usuario
-          #despacho
-          (userSeleccionado)="recibirUsernameRealizoDespacho($event)">
+        <app-buscador-nombre-usuario #despacho (userSeleccionado)="recibirUsernameRealizoDespacho($event)">
         </app-buscador-nombre-usuario>
       </div>
 
@@ -44,9 +39,7 @@
           Usuario que realizó la orden
         </label>
 
-        <app-buscador-nombre-usuario
-          #realizo
-          (userSeleccionado)="recibirUserNameRealizoOrden($event)">
+        <app-buscador-nombre-usuario #realizo (userSeleccionado)="recibirUserNameRealizoOrden($event)">
         </app-buscador-nombre-usuario>
       </div>
 
@@ -55,9 +48,7 @@
           Tipo de búsqueda
         </label>
 
-        <select
-          class="form-select"
-          [(ngModel)]="tipoFecha">
+        <select class="form-select" [(ngModel)]="tipoFecha">
 
           <option value="FECHA">
             Fecha específica
@@ -77,10 +68,7 @@
           Fecha
         </label>
 
-        <input
-          type="date"
-          class="form-control"
-          [(ngModel)]="filtro.fechaInicio">
+        <input type="date" class="form-control" [(ngModel)]="filtro.fechaInicio">
       </div>
 
       }
@@ -92,10 +80,7 @@
           Fecha inicio
         </label>
 
-        <input
-          type="date"
-          class="form-control"
-          [(ngModel)]="filtro.fechaInicio">
+        <input type="date" class="form-control" [(ngModel)]="filtro.fechaInicio">
       </div>
 
       <div class="col-md-4">
@@ -103,10 +88,7 @@
           Fecha fin
         </label>
 
-        <input
-          type="date"
-          class="form-control"
-          [(ngModel)]="filtro.fechaFin">
+        <input type="date" class="form-control" [(ngModel)]="filtro.fechaFin">
       </div>
 
       }
@@ -117,17 +99,11 @@
 
     <div class="d-flex justify-content-end gap-2">
 
-      <button
-        class="btn btn-primary"
-        type="button"
-        (click)="buscar()">
+      <button class="btn btn-primary" type="button" (click)="buscar()">
         Buscar
       </button>
 
-      <button
-        class="btn btn-outline-secondary"
-        type="button"
-        (click)="limpiarFiltros()">
+      <button class="btn btn-outline-secondary" type="button" (click)="limpiarFiltros()">
         Limpiar filtros
       </button>
 
@@ -139,63 +115,63 @@
 }
 
 <button type="button" class="btn btn-success my-2" [routerLink]="['/salidas/form']">
-  Crear salida 
+  Crear salida
 </button>
 
-  @if(tieneFiltrosActivos) {
+@if(tieneFiltrosActivos) {
 
 <div class="mb-3">
 
   🔍 Mostrando resultados para:
 
   @if(filtro.usernameRealizoOrden.trim()) {
-    <span class="badge bg-success me-1">
-      Realizó orden: {{ filtro.usernameRealizoOrden }}
-    </span>
+  <span class="badge bg-success me-1">
+    Realizó orden: {{ filtro.usernameRealizoOrden }}
+  </span>
   }
 
   @if(filtro.usernameRealizoDespacho.trim()) {
-    <span class="badge bg-primary me-1">
-      Realizó despacho: {{ filtro.usernameRealizoDespacho }}
-    </span>
+  <span class="badge bg-primary me-1">
+    Realizó despacho: {{ filtro.usernameRealizoDespacho }}
+  </span>
   }
 
   @if(filtro.estado?.trim()) {
-    <span class="badge bg-warning text-dark me-1">
-      Estado: {{ filtro.estado }}
-    </span>
+  <span class="badge bg-warning text-dark me-1">
+    Estado: {{ filtro.estado }}
+  </span>
   }
 
   @if(filtro.fechaInicio && filtro.fechaFin) {
 
-    @if(filtro.fechaInicio === filtro.fechaFin) {
+  @if(filtro.fechaInicio === filtro.fechaFin) {
 
-      <span class="badge bg-info me-1">
-        Fecha: {{ filtro.fechaInicio }}
-      </span>
+  <span class="badge bg-info me-1">
+    Fecha: {{ filtro.fechaInicio }}
+  </span>
 
-    } @else {
+  } @else {
 
-      <span class="badge bg-info me-1">
-        Desde: {{ filtro.fechaInicio }}
-        |
-        Hasta: {{ filtro.fechaFin }}
-      </span>
+  <span class="badge bg-info me-1">
+    Desde: {{ filtro.fechaInicio }}
+    |
+    Hasta: {{ filtro.fechaFin }}
+  </span>
 
-    }
+  }
 
   }
 
   @if(filtro.fechaInicio && !filtro.fechaFin) {
-    <span class="badge bg-info me-1">
-      fecha: {{ filtro.fechaInicio }}
-    </span>
+  <span class="badge bg-info me-1">
+    fecha: {{ filtro.fechaInicio }}
+  </span>
   }
 
   @if(!filtro.fechaInicio && filtro.fechaFin) {
-    <span class="badge bg-info me-1">
-      Hasta: {{ filtro.fechaFin }}
-    </span>
+  <span class="badge bg-info me-1">
+    Hasta: {{ filtro.fechaFin }}
+  </span>
   }
 
 </div>
@@ -227,7 +203,7 @@
         <td>{{ salida.idSalida }}</td>
         <td>{{ salida.cliente }}</td>
         <td>{{ salida.UsernamerealizoOrden }}</td>
-        <td>{{ salida.UsernamerealizoDespacho }}</td>
+      <td>{{ salida.UsernamerealizoDespacho || 'Pendiente' }}</td>
         <td>{{ salida.estado }}</td>
         <td>{{ salida.total }}</td>
         <td>{{ salida.fecha | date:'dd/MM/yyyy HH:mm' }}</td>

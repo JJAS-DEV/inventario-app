@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, inject, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { Producto } from '../../../../models/Producto';
 import { ProductoService } from '../../../../services/producto/producto.service';
 import { FormsModule } from '@angular/forms';
@@ -9,9 +9,11 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './buscar-by-nombre-producto.component.html',
   styleUrl: './buscar-by-nombre-producto.component.css'
 })
-export class BuscarByNombreProductoComponent {
+export class BuscarByNombreProductoComponent implements OnChanges  {
 
   producto: string = '';
+
+
 
   @Output()
   productoSeleccionado = new EventEmitter<string>();
@@ -21,8 +23,20 @@ export class BuscarByNombreProductoComponent {
 
   @Output()
   errorProductoChange = new EventEmitter<boolean>();
+    private cdr = inject(ChangeDetectorRef);
+
+
+    @Input()
+limpiarBuscador = false;
+
 
   constructor(private productoService: ProductoService) {}
+  ngOnChanges(changes: SimpleChanges): void {
+if (changes['limpiarBuscador']) {
+    this.limpiar();
+  }
+
+  }
 
   opcionesNombresProductos: string[] = [];
   mostrarOpcionesNombresProductos = false;
@@ -110,5 +124,13 @@ export class BuscarByNombreProductoComponent {
     });
 
   }
+
+limpiar(): void {
+  console.log('ENTRÓ A LIMPIAR');
+
+  this.producto = '';
+  this.opcionesNombresProductos = [];
+  this.mostrarOpcionesNombresProductos = false;
+}
 
 }
