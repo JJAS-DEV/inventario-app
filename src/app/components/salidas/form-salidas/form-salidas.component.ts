@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { BuscadorNombreUsuarioComponent } from '../../buscadores/buscador-nombre-usuario/buscador-nombre-usuario.component';
 import { User } from '../../../models/User';
 import { UserService } from '../../../services/userServices/user-service.service';
@@ -11,7 +11,7 @@ import { DetalleSalida } from '../../../models/DetalleSalida';
 import Swal from 'sweetalert2';
 import { DecimalPipe } from '@angular/common';
 import { SalidasServicesService } from '../../../services/salidas/salidas-services.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-form-salidas',
@@ -21,7 +21,7 @@ import { Router } from '@angular/router';
   templateUrl: './form-salidas.component.html',
   styleUrl: './form-salidas.component.css'
 })
-export class FormSalidasComponent {
+export class FormSalidasComponent implements OnInit {
 
 
   salidad: Salida = new Salida();
@@ -34,8 +34,39 @@ export class FormSalidasComponent {
   formularioAgregarProducto: boolean = false;
 
 
-  constructor(private userservice: UserService, private salidaService: SalidasServicesService, private router: Router) {
+  constructor(
+    private userservice: UserService, 
+    private salidaService: SalidasServicesService, 
+    private router: Router,
+    private param: ActivatedRoute
 
+  ) {
+
+
+
+  }
+  ngOnInit(): void {
+    this.param.paramMap.subscribe(params => {
+      const id: number = +(params.get('id') || '0');
+
+      if (id !== undefined && id > 0) {
+
+        this.FormSalidas=false;
+        this.mostrarFormularioDetalle=true;
+        this.salidaService.buscarById(id).subscribe({
+          next: (salida) => {
+            this.salidad = salida;
+          },
+          error: err => {
+            console.error('ocurrio un error');
+            console.error(err);
+          }
+
+        });
+        // this.SharingData.findUserByIdEventEmitter.emit(id); 
+      }
+    }
+    )
 
 
   }
@@ -161,12 +192,12 @@ export class FormSalidasComponent {
   }
 
 
-  //------------------------------------------boton guardar entrada
+  //------------------------------------------boton guardar salidad
 
 
 
 
-  guardarEntrada() {
+  guardarSalida() {
     console.log("entrada creada")
     console.log(this.salidad)
 
@@ -204,4 +235,66 @@ export class FormSalidasComponent {
 
 
   }
+
+
+  /////////---------------------------------boton de editar salidad
+
+
+   editarSalida() {
+  
+      console.log("editar entrada")
+
+
+
+       this.salidad.realizoOrden = {
+      ...this.salidad.realizoOrden,
+      roles: []
+    };
+
+    this.salidad.cliente={
+      ... this.salidad.cliente,
+      roles: []
+
+
+
+    }
+
+ 
+
+
+      console.log(this.salidad)
+      console.log(JSON.stringify(this.salidad, null, 2));
+
+      this.salidaService.updateSalida(this.salidad.idSalidad!, this.salidad).subscribe({
+  
+        next: (response) => {
+  
+  
+          Swal.fire({
+            icon: 'success',
+            title: 'Entrada edito correctamente',
+            text: 'La entrada se edito correctamente.'
+          });
+     
+          this.router.navigate(['/salidas/page/0/size/5']);
+  
+  
+        },
+        error: (err) => {
+  
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: err.error?.message || 'No fue posible registrar la entrada.'
+          });
+  
+        }
+      })
+  
+  
+  
+    }
+  
+
+
 }

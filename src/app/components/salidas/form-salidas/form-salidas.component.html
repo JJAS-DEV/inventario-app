@@ -345,10 +345,10 @@
 
 
 <div class="d-flex justify-content-end mt-3">
-    <button type="button" class="btn btn-success" (click)="guardarEntrada()"
+    <button type="button" class="btn btn-success" (click)="salidad.idSalidad ? editarSalida() : guardarSalida()"
         [disabled]="salidad.detalles.length === 0">
 
-        ✅ Registrar Entrada
+        {{ salidad.idSalidad ? '✏️ Editar Entrada' : '✅ Registrar Entrada' }}
     </button>
 
 </div>

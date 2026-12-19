@@ -204,12 +204,18 @@
         <td>{{ salida.cliente }}</td>
         <td>{{ salida.UsernamerealizoOrden }}</td>
       <td>{{ salida.UsernamerealizoDespacho || 'Pendiente' }}</td>
+      
         <td>{{ salida.estado }}</td>
-        <td>{{ salida.total }}</td>
+        <td>$ {{ salida.total?.toLocaleString('es-CL') }}</td>
         <td>{{ salida.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
 
+
+        
+
+
         <td>
-          <button type="button" class="btn btn-success my-2 btn-sm">
+          <button  [routerLink]="['/salidas/edit/'+salida.idSalida]" 
+          type="button" class="btn btn-success my-2 btn-sm">
             Editar
           </button>
         </td>
