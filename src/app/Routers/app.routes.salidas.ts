@@ -11,9 +11,14 @@ export const routersSalias: Routes = [
 
     },
     {
-                path: 'salidas/form',
-                component: FormSalidasComponent
-            }
+        path: 'salidas/form',
+        component: FormSalidasComponent
+    },
+    {
+        path: 'salidas/edit/:id',
+        component: FormSalidasComponent
+
+    }
 ]
 
 

@@ -7,13 +7,13 @@ import { UserService } from '../../services/userServices/user-service.service';
 import Swal from 'sweetalert2';
 import { PaginacionComponent } from '../paginacion/paginacion.component';
 import { FormsModule } from '@angular/forms';
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { User } from '../../models/User';
 import { BuscadorNombreUsuarioComponent } from '../buscadores/buscador-nombre-usuario/buscador-nombre-usuario.component';
 
 @Component({
   selector: 'app-salidas',
-  imports: [PaginacionComponent, FormsModule, DatePipe, BuscadorNombreUsuarioComponent,RouterLink],
+  imports: [PaginacionComponent, FormsModule, DatePipe, BuscadorNombreUsuarioComponent,RouterLink,DecimalPipe],
   templateUrl: './salidas.component.html',
   styleUrl: './salidas.component.css'
 })
