@@ -193,6 +193,8 @@
         <th>Estado</th>
         <th>Total</th>
         <th>Fecha</th>
+        <th>Numero Factura</th>
+
         <th>Editar</th>
       </tr>
     </thead>
@@ -203,19 +205,19 @@
         <td>{{ salida.idSalida }}</td>
         <td>{{ salida.cliente }}</td>
         <td>{{ salida.UsernamerealizoOrden }}</td>
-      <td>{{ salida.UsernamerealizoDespacho || 'Pendiente' }}</td>
-      
+        <td>{{ salida.UsernamerealizoDespacho || 'Pendiente' }}</td>
+
         <td>{{ salida.estado }}</td>
         <td>$ {{ salida.total?.toLocaleString('es-CL') }}</td>
         <td>{{ salida.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{salida.numeroFactura}}</td>
 
 
-        
+
 
 
         <td>
-          <button  [routerLink]="['/salidas/edit/'+salida.idSalida]" 
-          type="button" class="btn btn-success my-2 btn-sm">
+          <button [routerLink]="['/salidas/edit/'+salida.idSalida]" type="button" class="btn btn-success my-2 btn-sm">
             Editar
           </button>
         </td>
