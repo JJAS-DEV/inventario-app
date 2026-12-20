@@ -16,10 +16,12 @@ export class Salida {
 
   total?: number;
 
+  numeroFactura?: string;
+
   constructor() {
-      this.realizoOrden = new User();
-      this.realizoDespacho = new User();
-      this.cliente = new Cliente();
-      this.detalles = [];
+    this.realizoOrden = new User();
+    this.realizoDespacho = new User();
+    this.cliente = new Cliente();
+    this.detalles = [];
   }
 }
