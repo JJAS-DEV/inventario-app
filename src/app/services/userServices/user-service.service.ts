@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { catchError, Observable, of } from 'rxjs';
 import { User } from '../../models/User';
 import { Role } from '../../models/Role';
+import { SharingDataAuthService } from '../auth/sharindata/sharing-data-auth.service';
 
 @Injectable({
   providedIn: 'root'
@@ -16,6 +17,7 @@ export class UserService {
   findAllPageable(page: number, size: Number): Observable<any> {
     return this.http.get<any>(this.url + "?page=" + page + "&size=" + size);
   }
+  //esto da el user
   findByNameUsers(username: string): Observable<User> {
     return this.http.get<User>(this.url + "/buscar-por-username?username=" + username);
   }
