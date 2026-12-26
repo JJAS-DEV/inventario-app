@@ -1,8 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import {  Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { SharingDataAuthService } from './sharindata/sharing-data-auth.service';
-import { User } from '../../models/User';
+
 
 @Injectable({
   providedIn: 'root'
@@ -13,11 +12,7 @@ export class AuthService {
 
 
   private _token: string | undefined;
-  private _user: any = {
-    isAuth: false,
-    user: undefined
-  }
-  private sharingData = inject(SharingDataAuthService);  
+
   constructor(private http: HttpClient) { }
 
 
@@ -26,22 +21,7 @@ export class AuthService {
 
   };
 
-  set user(user: any) {
-    this._user = user;
-    sessionStorage.setItem('login', JSON.stringify(user));
-
-
-  }
-
-  get user() {
-    if (this._user.isAuth) {
-      return this._user;
-    } else if(sessionStorage.getItem('login') != null) {
-      this._user = JSON.parse(sessionStorage.getItem('login') || '{}');
-      return this._user;
-    }
-    return this._user;
-  }
+  
   set token(token: string) {
     this._token = token;
     sessionStorage.setItem('token', token);
@@ -65,28 +45,18 @@ export class AuthService {
     return null;
   }
 
-  isAdmin() {
-    return this.user.isAdmin;
-  }
-  authenticated() {
-    return this.user.isAuth;
-  }
-
+ 
+ 
   logout() {
-    this._token = undefined;
-    this._user = {
-      isAuth: false,
-
-    user: undefined,
-
-    }
+    
+    
 
 
 
-
-    sessionStorage.removeItem('login');
     sessionStorage.removeItem('token');
   }
+
+
 
 
 

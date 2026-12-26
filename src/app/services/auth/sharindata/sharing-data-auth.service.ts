@@ -42,21 +42,20 @@ export class SharingDataAuthService {
           isAuth: true,
         }
         this.authService.token = token;
-        this.authService.user = login;
-        this.router.navigate(['login'])
+        this.router.navigate([''])
         console.log(payload);
 
         this.userService.findByNameUsers(Response.username).subscribe({
-          next:users=>{
-            console.log("paso por aqui "+ users.password)
+          next: users => {
+            console.log("paso por aqui " + users.password)
             this.usuarioLogeado.emit(users);
           },
-          error:error=>{
+          error: error => {
             Swal.fire({
-            title: 'Error en el login',
-            html: `error al buscar el username`,
-            icon: 'error'
-          });
+              title: 'Error en el login',
+              html: `error al buscar el username`,
+              icon: 'error'
+            });
 
           }
 
@@ -68,10 +67,10 @@ export class SharingDataAuthService {
 
         alert(Response.username)
 
-        this.usuarioLogeado.subscribe(user=>{
-              console.log(user.roles);
+        this.usuarioLogeado.subscribe(user => {
+          console.log(user.roles);
 
-          
+
 
         })
 
@@ -96,4 +95,45 @@ export class SharingDataAuthService {
 
 
 
+
+
+  logout() {
+    let user: string = "";
+
+    Swal.fire({
+      title: '¿Cerrar sesión?',
+      text: '¿Estás seguro de que deseas salir?',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, salir',
+      cancelButtonText: 'Cancelar',
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33'
+    }).then((result) => {
+
+      if (result.isConfirmed) {
+
+        const login = {
+          user,
+          isAuth: false,
+        };
+
+
+
+        this.logeado.emit(login);
+        
+        this.authService.logout();
+        this.router.navigate(['/login'])
+
+      }
+
+    });
+
+
+
+  }
+
+
 }
+
+
