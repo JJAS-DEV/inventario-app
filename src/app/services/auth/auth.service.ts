@@ -11,6 +11,7 @@ export class AuthService {
   private url: string = "http://localhost:8080/login"
 
 
+
   private _token: string | undefined;
 
   constructor(private http: HttpClient) { }
@@ -22,21 +23,33 @@ export class AuthService {
   };
 
   
-  set token(token: string) {
-    this._token = token;
+set token(token: string) {
+
+  this._token = token;
+
+  if (typeof window !== 'undefined') {
     sessionStorage.setItem('token', token);
-
   }
-  get token() {
-    if (this._token != undefined) {
-      return this._token
-    } else if (sessionStorage.getItem('token') != null) {
-      this._token = sessionStorage.getItem('token') || '';
-      return this._token;
 
-    }
-    return this._token!;
+}
+get token(): string | undefined {
+
+  if (typeof window === 'undefined') {
+    return undefined;
   }
+
+  if (this._token !== undefined) {
+    return this._token;
+  }
+
+  const token = sessionStorage.getItem('token');
+
+  if (token) {
+    this._token = token;
+  }
+
+  return this._token;
+}
 
   getPayload(token: string) {
     if (token != null) {
@@ -53,7 +66,11 @@ export class AuthService {
 
 
 
+  this._token = undefined;
+
+  if (typeof window !== 'undefined') {
     sessionStorage.removeItem('token');
+  }
   }
 
 

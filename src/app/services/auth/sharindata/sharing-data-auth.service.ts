@@ -95,6 +95,47 @@ export class SharingDataAuthService {
 
 
 
+  recuperarSesion() {
+
+  const token = this.authService.token;
+
+  if (!token) {
+    return;
+  }
+
+  const payload = this.authService.getPayload(token);
+
+ 
+
+  const username = payload.sub;
+
+  const user = { username };
+
+  const login = {
+    user,
+    isAuth: true
+  };
+
+  // Emitir estado de autenticación
+  this.logeado.emit(login);
+
+  // Recuperar información del usuario
+  this.userService.findByNameUsers(username).subscribe({
+    next: users => {
+
+      this.usuarioLogeado.emit(users);
+      
+
+    },
+    error: error => {
+
+      console.error('Error al recuperar usuario', error);
+
+    }
+  });
+
+}
+
 
 
   logout() {

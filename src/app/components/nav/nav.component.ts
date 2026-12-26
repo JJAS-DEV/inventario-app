@@ -16,17 +16,33 @@ export class NavComponent {
   userLogeado: User=new User;
 
 
+  
+
   constructor(private router: Router, private authSharingData: SharingDataAuthService) {
-    this.authSharingData.logeado.subscribe(status => {
-      this.isLoggedIn = status.isAuth;
+
+  this.authSharingData.logeado.subscribe(status => {
+    this.isLoggedIn = status.isAuth;
+  });
+
+  this.authSharingData.usuarioLogeado.subscribe(userLog => {
+    this.userLogeado = userLog;
+  });
+
+  // Después recuperar la sesión
+  if (typeof window !== 'undefined') {
+
+    const token = sessionStorage.getItem('token');
+
+    if (token) {
+      console.log("entroo aqui al component");
+      this.authSharingData.recuperarSesion();
+    }
+
+  }
 
 
 
-    })
-    this.authSharingData.usuarioLogeado.subscribe(userLog=>{
-      this.userLogeado=userLog;
-    })
-
+ 
   }
 
 
