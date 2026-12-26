@@ -13,7 +13,7 @@ export class NavComponent {
   isLoggedIn: boolean = false;
 
 
-  userLogeado: User=new User;
+  userLogeado: User=new User();
 
 
   
