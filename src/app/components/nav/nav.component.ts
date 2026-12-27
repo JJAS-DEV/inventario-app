@@ -10,50 +10,28 @@ import { SharingDataAuthService } from '../../services/auth/sharindata/sharing-d
   styleUrl: './nav.component.css'
 })
 export class NavComponent {
-  isLoggedIn: boolean = false;
+ constructor(
+    private router: Router,
+    public sharingDataAuthService: SharingDataAuthService
+  ) {}
 
-
-  userLogeado: User=new User();
-
-
-  
-
-  constructor(private router: Router, private authSharingData: SharingDataAuthService) {
-
-  this.authSharingData.logeado.subscribe(status => {
-    this.isLoggedIn = status.isAuth;
-  });
-
-  this.authSharingData.usuarioLogeado.subscribe(userLog => {
-    this.userLogeado = userLog;
-  });
-
-  // Después recuperar la sesión
-  if (typeof window !== 'undefined') {
-
-    const token = sessionStorage.getItem('token');
-
-    if (token) {
-      console.log("entroo aqui al component");
-      this.authSharingData.recuperarSesion();
-    }
-
+  get isLoggedIn(): boolean {
+    return this.sharingDataAuthService.authState();
   }
 
-
-
- 
+  get roles(): string[] {
+    return this.isLoggedIn
+      ? this.sharingDataAuthService.getRoles()
+      : [];
   }
 
-
-  
-
-  logout() {
-    this.authSharingData.logout();
-
-
+  get username(): string {
+    return this.isLoggedIn
+      ? this.sharingDataAuthService.getUserName()
+      : '';
   }
 
-
-
+  logout(): void {
+    this.sharingDataAuthService.logOut();
+  }
 }

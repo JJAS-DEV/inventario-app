@@ -6,6 +6,8 @@
       <span class="text-info">Inventario</span> App
     </a>
 
+
+    
     <!-- BOTÓN HAMBURGUESA -->
     <button class="navbar-toggler" type="button"
       data-bs-toggle="collapse"
@@ -30,8 +32,8 @@
           </a>
         </li>
 
-        @if (isLoggedIn) {
-
+        <!-- SOLO ADMIN -->
+        @if (roles.includes('ROLE_ADMIN')) {
           <li class="nav-item">
             <a class="nav-link"
               [routerLink]="['/users/page/0/size/5']"
@@ -40,6 +42,10 @@
               Usuarios
             </a>
           </li>
+        }
+
+        <!-- ADMIN Y BODEGUERO -->
+        @if (roles.includes('ROLE_ADMIN') || roles.includes('ROLE_BODEGUERO')) {
 
           <li class="nav-item">
             <a class="nav-link"
@@ -98,15 +104,15 @@
               <!-- USERNAME -->
               <span class="text-white fw-semibold">
                 <i class="bi bi-person-circle text-info me-1"></i>
-                {{ userLogeado.username }}
+                {{ username }}
               </span>
 
               <!-- ROLES -->
               <div class="d-flex flex-wrap gap-1 justify-content-lg-end">
 
-                @for (role of userLogeado.roles; track $index) {
+                @for (role of roles; track role) {
                   <span class="badge bg-primary">
-                    {{ role.name }}
+                    {{ role.replace('ROLE_', '') }}
                   </span>
                 }
 
@@ -124,8 +130,6 @@
             </button>
           </li>
 
-
-          
         } @else {
 
           <!-- LOGIN -->
