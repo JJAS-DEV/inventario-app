@@ -1,61 +1,150 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm fixed-top">
   <div class="container">
-    <a class="navbar-brand fw-semibold" href="#">
+
+    <!-- LOGO -->
+    <a class="navbar-brand fw-semibold" [routerLink]="['/']">
       <span class="text-info">Inventario</span> App
     </a>
 
-    <!-- Botón hamburguesa -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarInventario"
-      aria-controls="navbarInventario" aria-expanded="false" aria-label="Abrir menú">
+
+    
+    <!-- BOTÓN HAMBURGUESA -->
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarInventario"
+      aria-controls="navbarInventario"
+      aria-expanded="false"
+      aria-label="Abrir menú">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- Contenedor principal (sin data-bs-toggle aquí) -->
     <div class="collapse navbar-collapse" id="navbarInventario">
+
+      <!-- MENÚ IZQUIERDO -->
       <ul class="navbar-nav me-auto">
+
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" [routerLink]="['/']" data-bs-toggle="collapse" data-bs-target="#navbarInventario">Inicio</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" [routerLink]="['users/page/0/size/5']" data-bs-toggle="collapse" data-bs-target="#navbarInventario">Usuarios</a>
-        </li>
-        <li class="nav-item">
-          <!-- Solución aplicada: se agregó data-bs-target="#navbarInventario" -->
-          <a class="nav-link" [routerLink]="['proveedor/page/0/size/5']" data-bs-toggle="collapse" data-bs-target="#navbarInventario">Proveedor</a>
-        </li>
-        <li class="nav-item">
-          <!-- Solución aplicada: se agregó data-bs-target="#navbarInventario" -->
-          <a class="nav-link" [routerLink]="['login']" data-bs-toggle="collapse" data-bs-target="#navbarInventario">Login</a>
-        </li>
-        
-        <!-- Menú desplegable de Movimientos -->
-        <li class="nav-item">
-          <a class="nav-link" data-bs-toggle="collapse" href="#movimientosMenu" role="button" aria-expanded="false">
-            <i class="bi bi-arrow-left-right"></i>
-            Movimientos
+          <a class="nav-link"
+            [routerLink]="['/']"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarInventario">
+            Inicio
           </a>
-
-          <div class="collapse" id="movimientosMenu">
-            <ul class="nav flex-column ms-3">
-              <li class="nav-item">
-                <a class="nav-link fw-light text-light" [routerLink]="['/entradad/page/0/size/5']"
-                   data-bs-target="#navbarInventario">
-                  Entrada
-                </a>
-              </li>
-
-              <li class="nav-item">
-
-                <a class="nav-link fw-light text-light" 
-                  data-bs-target="#navbarInventario" [routerLink]="['/salidas/page/0/size/5']">
-                  Salida
-                </a>
-              </li>
-            </ul>
-          </div>
         </li>
+
+        <!-- SOLO ADMIN -->
+        @if (roles.includes('ROLE_ADMIN')) {
+          <li class="nav-item">
+            <a class="nav-link"
+              [routerLink]="['/users/page/0/size/5']"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarInventario">
+              Usuarios
+            </a>
+          </li>
+        }
+
+        <!-- ADMIN Y BODEGUERO -->
+        @if (roles.includes('ROLE_ADMIN') || roles.includes('ROLE_BODEGUERO')) {
+
+          <li class="nav-item">
+            <a class="nav-link"
+              [routerLink]="['/proveedor/page/0/size/5']"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarInventario">
+              Proveedor
+            </a>
+          </li>
+
+          <!-- MOVIMIENTOS -->
+          <li class="nav-item">
+            <a class="nav-link"
+              data-bs-toggle="collapse"
+              href="#movimientosMenu"
+              role="button"
+              aria-expanded="false">
+              <i class="bi bi-arrow-left-right"></i>
+              Movimientos
+            </a>
+
+            <div class="collapse" id="movimientosMenu">
+              <ul class="nav flex-column ms-3">
+
+                <li class="nav-item">
+                  <a class="nav-link fw-light text-light"
+                    [routerLink]="['/entradad/page/0/size/5']">
+                    Entrada
+                  </a>
+                </li>
+
+                <li class="nav-item">
+                  <a class="nav-link fw-light text-light"
+                    [routerLink]="['/salidas/page/0/size/5']">
+                    Salida
+                  </a>
+                </li>
+
+              </ul>
+            </div>
+          </li>
+
+        }
 
       </ul>
+
+      <!-- MENÚ DERECHO -->
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+        @if (isLoggedIn) {
+
+          <!-- INFORMACIÓN DEL USUARIO -->
+          <li class="nav-item">
+            <div class="d-flex flex-column text-lg-end">
+
+              <!-- USERNAME -->
+              <span class="text-white fw-semibold">
+                <i class="bi bi-person-circle text-info me-1"></i>
+                {{ username }}
+              </span>
+
+              <!-- ROLES -->
+              <div class="d-flex flex-wrap gap-1 justify-content-lg-end">
+
+                @for (role of roles; track role) {
+                  <span class="badge bg-primary">
+                    {{ role.replace('ROLE_', '') }}
+                  </span>
+                }
+
+              </div>
+
+            </div>
+          </li>
+
+          <!-- LOGOUT -->
+          <li class="nav-item">
+            <button class="btn btn-outline-danger btn-sm"
+              (click)="logout()">
+              <i class="bi bi-box-arrow-right me-1"></i>
+              Salir
+            </button>
+          </li>
+
+        } @else {
+
+          <!-- LOGIN -->
+          <li class="nav-item">
+            <a class="btn btn-info btn-sm fw-semibold"
+              [routerLink]="['/login']">
+              <i class="bi bi-box-arrow-in-right me-1"></i>
+              Iniciar sesión
+            </a>
+          </li>
+
+        }
+
+      </ul>
+
     </div>
   </div>
 </nav>
