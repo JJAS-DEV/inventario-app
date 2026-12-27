@@ -92,7 +92,6 @@ export class tokenInterceptor implements HttpInterceptor {
 
               console.error('Error al renovar JWT:', refreshError);
 
-              this.sharingDataAuthService.logOut();
 
               return throwError(() => refreshError);
             })
