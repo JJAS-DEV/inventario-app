@@ -48,7 +48,7 @@
                 </div>
 
                 <!-- USUARIO -->
-                <div class="position-relative mb-4">
+                <!-- <div class="position-relative mb-4">
 
                     <label for="username" class="form-label">
                         Nombre del usuario
@@ -63,7 +63,7 @@
                         <button type="button" class="btn btn-outline-primary">
                             Crear usuario
                         </button>
-                    </div>
+                    </div> 
 
                     @if (mostrarOpcionesusername && opcionesUsername.length > 0) {
                     <div class="list-group username-opciones">
@@ -82,13 +82,13 @@
                     </div>
                     }
 
-                </div>
+                </div> -->
                 <!-- Botones -->
                 <div class="d-flex justify-content-start gap-2 mt-3">
                     <button type="submit" class="btn btn-success" [disabled]="  !proveedorValido ||
-      !usuarioValido ||
-      !entrada.proveedor.nombre?.trim() ||
-      !entrada.user.username?.trim()" (click)="vistaFormularioEntradaDetalleComponent()">
+   
+      !entrada.proveedor.nombre?.trim()
+     " (click)="vistaFormularioEntradaDetalleComponent()">
                         listo
                     </button>
                     <button type="button" class="btn btn-secondary" (click)="onClear(entradaForm)">

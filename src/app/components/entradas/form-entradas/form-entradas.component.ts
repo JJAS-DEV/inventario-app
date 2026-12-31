@@ -13,6 +13,8 @@ import Swal from 'sweetalert2';
 import { EventoEntradaSharingService } from '../../../services/Entrada/EventoSharing/evento-entrada-sharing.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BuscadorCategoriaComponent } from '../../buscadores/buscadorCategoria/buscador-categoria/buscador-categoria.component';
+import { SharingDataAuthService } from '../../../services/auth/sharindata/sharing-data-auth.service';
+import { SourceTextModule } from 'vm';
 
 @Component({
   selector: 'app-form-entradas',
@@ -30,18 +32,31 @@ export class FormEntradasComponent implements OnInit {
     private entradaService: EntradaServiceService,
     private entradaSharing: EventoEntradaSharingService,
     private param: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private authToken:SharingDataAuthService
+
 
   ) {
     this.entrada = new Entrada();
+
+     this.nombreUsurio=this.authToken.getUserName();
+
+    console.log("nombre de usuario;"+ this.nombreUsurio);
+    
+
+    
 
 
   }
 
   editarEntradas: boolean = false;
 
+  nombreUsurio:string="";
   ngOnInit(): void {
+   
+    
 
+    
     this.entradaSharing.detalleEntrada.subscribe(detalle => {
       this.recibirDetalle(detalle);
     });
@@ -54,17 +69,37 @@ export class FormEntradasComponent implements OnInit {
         this.editarEntradas = true;
         this.entradaService.buscarById(id).subscribe({
           next: (entrada) => {
-            this.entrada = entrada;
+           this.entrada = {
+    ...this.entrada,
+    idEntrada: entrada.idEntrada,
+    proveedor: entrada.proveedor,
+    observaciones: entrada.observaciones,
+    detalles: entrada.detalles
+};
             this.formularioEntradaDetalleComponent = true;
           },
           error: err => {
             console.error('ocurrio un error');
             console.error(err);
+            alert("error")
           }
 
         });
         // this.SharingData.findUserByIdEventEmitter.emit(id); 
       }
+
+    }
+    
+    )
+    this.serviceUser.findByNameUsers(this.nombreUsurio).subscribe({
+      next:(usurio)=>{
+        this.entrada.user=usurio;
+      },
+          error: err => {
+            console.error('ocurrio un error');
+            console.error(err);
+          }
+
     }
     )
 
